@@ -198,7 +198,7 @@ module NativeBackend (C : Config) = struct
   let max_pos_of_slices slices =
     let max_pos (start, len) =
       let start = as_int start and len = as_int len in
-      if len == 0 then start else start + len - 1
+      start + len - 1
     in
     List.fold_left (fun acc slice -> int_max acc (max_pos slice)) 0 slices
 
