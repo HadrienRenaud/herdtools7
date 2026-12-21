@@ -7026,17 +7026,8 @@ semantics function max_pos_of_slice(s: (start: native_value, length: native_valu
   @transition "computing the maximum position for {s} yields" =
   start =: nvint(sv);
   length =: nvint(lv);
-  case zero_width {
-    lv = zero;
-    --
-    start;
-  }
-
-  case non_zero_width {
-    lv != zero;
-    --
-    nvint(sv + lv - one);
-  }
+  --
+  nvint(sv + lv - one);
 ;
 
 semantics function read_from_bitvector(v: native_value, slices: list0((native_value, native_value))) ->
